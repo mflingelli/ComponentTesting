@@ -1,3 +1,5 @@
+package de.flingelli.training;
+
 public interface Maths {
 
     int add(final int x, final int y);

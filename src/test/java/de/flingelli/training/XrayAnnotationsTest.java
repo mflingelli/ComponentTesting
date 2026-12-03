@@ -1,3 +1,5 @@
+package de.flingelli.training;
+
 import app.getxray.xray.testng.annotations.Requirement;
 import app.getxray.xray.testng.annotations.XrayTest;
 import org.testng.Assert;

@@ -1,3 +1,5 @@
+package de.flingelli.training;
+
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.testng.annotations.Test;

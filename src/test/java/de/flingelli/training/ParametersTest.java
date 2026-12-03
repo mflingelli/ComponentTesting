@@ -1,3 +1,5 @@
+package de.flingelli.training;
+
 import org.testng.Assert;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;

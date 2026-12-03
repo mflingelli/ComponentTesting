@@ -1,3 +1,5 @@
+package de.flingelli.training;
+
 public class Person {
     private String surname;
     private String lastname;

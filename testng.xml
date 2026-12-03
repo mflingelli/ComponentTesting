@@ -5,7 +5,7 @@
         <parameter name="a" value="1"/>
         <parameter name="b" value="2"/>
         <classes>
-            <class name="ParametersTest"/>
+            <class name="de.flingelli.training.ParametersTest"/>
         </classes>
     </test>
 </suite>

@@ -104,7 +104,7 @@
                 -javaagent:${org.mockito:mockito-core:jar}
               </argLine>
               <excludes>
-                <exclude>**/ParametersTest.java</exclude>
+                <exclude>**/de.flingelli.training.ParametersTest.java</exclude>
               </excludes>
             </configuration>
             <dependencies>
@@ -165,7 +165,7 @@
                 -javaagent:${org.mockito:mockito-core:jar}
               </argLine>
               <excludes>
-                <exclude>**/ParametersTest.java</exclude>
+                <exclude>**/de.flingelli.training.ParametersTest.java</exclude>
               </excludes>
             </configuration>
           </plugin>
@@ -227,6 +227,33 @@
         </plugins>
       </reporting>
     </profile>
+    <profile>
+      <id>pitest</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-maven</artifactId>
+            <version>1.30.2</version>
+            <configuration>
+              <targetClasses>
+                <param>de.flingelli.training.*</param>
+              </targetClasses>
+              <targetTests>
+                <param>de.flingelli.training.*Test</param>
+              </targetTests>
+            </configuration>
+            <dependencies>
+              <dependency>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-testng-plugin</artifactId>
+                <version>1.0.0</version>
+              </dependency>
+            </dependencies>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
   </profiles>
 
   <dependencyManagement>
@@ -242,12 +269,6 @@
   </dependencyManagement>
 
   <dependencies>
-    <dependency>
-      <groupId>org.testng</groupId>
-      <artifactId>testng</artifactId>
-      <version>7.12.0</version>
-      <scope>test</scope>
-    </dependency>
     <dependency>
       <groupId>io.qameta.allure</groupId>
       <artifactId>allure-testng</artifactId>
@@ -276,6 +297,11 @@
       <artifactId>xray-testng-extensions</artifactId>
       <version>0.5.0</version>
       <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.pitest</groupId>
+      <artifactId>pitest</artifactId>
+      <version>1.30.2</version>
     </dependency>
   </dependencies>
 

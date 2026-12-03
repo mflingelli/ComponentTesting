@@ -67,7 +67,7 @@ Wird ausgeführt, nachdem alle Tests in dieser Suite ausgeführt wurden.
 
 Wird ausgeführt, bevor die erste Testmethode in der aktuellen Klasse aufgerufen wird.
 
-Ein Beispiel ist in der Klasse [AnnotationTest](../src/test/java/AnnotationTest.java) zu finden:
+Ein Beispiel ist in der Klasse [de.flingelli.training.AnnotationTest](../src/test/java/AnnotationTest.java) zu finden:
 ```
 @BeforeMethod(description = "This method is called before every test call.")
 public void initSimpleMathBeforeMethod() {
@@ -80,7 +80,7 @@ public void initSimpleMathBeforeMethod() {
 * Die Liste der Gruppen, vor denen diese Konfigurationsmethode ausgeführt wird. 
 * Diese Methode wird garantiert kurz vor dem Aufruf der ersten Testmethode ausgeführt, die zu einer dieser Gruppen gehört.
 
-Ein Beispiel ist in der Klasse [AnnotationTest](../src/test/java/AnnotationTest.java) zu finden:
+Ein Beispiel ist in der Klasse [de.flingelli.training.AnnotationTest](../src/test/java/AnnotationTest.java) zu finden:
 ```
 @BeforeMethod(description = "This method is called before every test call.")
 public void initSimpleMathBeforeMethod() {
@@ -106,7 +106,7 @@ Wird ausgeführt, bevor eine Testmethode ausgeführt wird, die zu den Klassen in
 * Bei Verwendung auf Klassenebene werden alle öffentlichen Methoden einer Klasse als Testmethoden betrachtet, 
 auch wenn sie nicht mit Annotationen versehen sind.
 
-Ein Beispiel ist in der Klasse [AnnotationTest](../src/test/java/AnnotationTest.java) zu finden:
+Ein Beispiel ist in der Klasse [de.flingelli.training.AnnotationTest](../src/test/java/AnnotationTest.java) zu finden:
 ```
 @Test(groups = {"Arithmetic"}, expectedExceptions = ArithmeticException.class)
 public void testDivideZero() {
@@ -119,16 +119,16 @@ public void testDivideZero() {
 * Markiert eine Methode als datenbereitstellende Methode für Testmethoden.
 * Die Methode muss ein Array oder Doppelarray von Objekten als Daten zurückgeben: ```Object[]``` oder ```Object[][]```
 
-Ein Beispiel ist in der Klasse [GeometryTest](../src/test/java/GeometryTest.java) zu finden:
+Ein Beispiel ist in der Klasse [de.flingelli.training.GeometryTest](../src/test/java/GeometryTest.java) zu finden:
 ```
 @DataProvider(name = "radius")
 public Object[] getRadius() {
     return new Object[][] {{10.0, 314.159}, {20.0, 1256.637}};
 }
 
-@Test(groups = {"Geometry"}, dataProvider = "radius")
+@Test(groups = {"de.flingelli.training.Geometry"}, dataProvider = "radius")
 public void getCircleAreaRadiusFromDataProvider(double radius, double expected) {
-    Assert.assertEquals(new Geometry().getCircleArea(radius), expected, 0.005);
+    Assert.assertEquals(new de.flingelli.training.Geometry().getCircleArea(radius), expected, 0.005);
 }
 ```
 
@@ -136,7 +136,7 @@ public void getCircleAreaRadiusFromDataProvider(double radius, double expected) 
 
 Übergabe der Parameter aus einer XML-Datei an den Test.
 
-Ein Beispiel ist in der Klasse [ParametersTest](../src/test/java/ParametersTest.java) zu finden:
+Ein Beispiel ist in der Klasse [de.flingelli.training.ParametersTest](../src/test/java/ParametersTest.java) zu finden:
 ```
 @Parameters({"a", "b"})
 @Test
@@ -154,7 +154,7 @@ Die dazugehörige XML-Datei [testng.xml](../testng.xml) zu finden:
     <parameter name="b" value="2"/>
     <test name="Testing with parameters">
         <classes>
-            <class name= "ParametersTest"/>
+            <class name= "de.flingelli.training.ParametersTest"/>
         </classes>
     </test>
 </suite>
