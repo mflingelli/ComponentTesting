@@ -4,6 +4,7 @@
     <test name="Testing with parameters">
         <parameter name="a" value="1"/>
         <parameter name="b" value="2"/>
+        <parameter name="radius" value="10"/>
         <classes>
             <class name="de.flingelli.training.ParametersTest"/>
         </classes>

@@ -16,8 +16,7 @@ Dieses Projekt zeigt, wie TestNG zu Komponententests und zur Bestimmung der Test
 Die Bibliothek Hamcrest bietet viele Methoden, welche die Prüfung der Testergebnisse erleichtern. 
 Die Darstellung der Testergebnisse erfolgt neben den TestNG-Report auch über Allure Report.
 
-Neben TestNG werden auch weitere Erweiterungen eingesetzt, die zur Verbesserung der Code-Qualtität und der Sicherheit
-beitragen sollen.
+Neben TestNG werden auch weitere Erweiterungen eingesetzt, die zur Verbesserung der Code-Qualität und der Sicherheit beitragen sollen.
 
 ## TestNG
 
@@ -30,13 +29,12 @@ Weitere Informationen zu TestNG sind hier ausgeführt: [TestNG](doc/TestNG.md)
 Das Allure-Plugin erzeugt einen Bericht über alle ausgeführten Tests, dieser ist im Verzeichnis
 `target/site/allure-maven-plugin` zu finden.
 
-Die Testergebnisse werden automatisch als Allure-Report erzeugt und auf de.flingelli.training.GitHubConnector hochgeladen:
+Die Testergebnisse werden automatisch als Allure-Report erzeugt und auf GitHub hochgeladen:
 [https://mflingelli.github.io/ComponentTesting](https://mflingelli.github.io/ComponentTesting)
 
 ### Checkstyle
 
-Der Hauptzweck des Maven Plugins Checkstyle in Java ist es, die Einhaltung von Codekonventionen und 
--standards sicherzustellen. Es analysiert den Quellcode und meldet Abweichungen von vordefinierten Regeln 
+Der Hauptzweck des Maven Plugins Checkstyle in Java ist es, die Einhaltung von Codekonventionen und -standards sicherzustellen. Es analysiert den Quellcode und meldet Abweichungen von vordefinierten Regeln 
 und Stilrichtlinien.
 
 ### Coverage
@@ -74,11 +72,11 @@ verwendet werden müssen. Das ist besonders nützlich, wenn der getestete Code e
 - Ermöglicht API-Mocking: Simuliert externe Dienste, sodass echte API-Aufrufe vermieden werden. 
 - Flexible Konfiguration: Unterstützt das Festlegen von Antworten für bestimmte HTTP-Methoden und Endpunkte. 
 - Netty-Integration: Basiert auf Netty für hohe Leistung und asynchrone Verarbeitung. 
-- Einfache Integration mit Maven: Kann direkt aus pom.xml gestartet werden.
+- Einfache Integration mit Maven: Kann direkt aus der Datei `pom.xml` gestartet werden.
 
 ## Xray-Test-Extension
 
-Dieses Projekt ermöglicht es, automatisierte @Test-Methoden direkt im Code über spezielle Annotationen mit Metadaten wie Jira-Anforderungen, Beschreibungen oder Beweisdateien (z. B. Screenshots) anzureichern. Diese Zusatzinformationen werden während der Testausführung erfasst und entweder als angepasster TestNG-XML-Bericht oder als Xray-JSON-Bericht (Beta) ausgegeben. Dadurch lassen sich Testergebnisse nahtlos in Testmanagement-Tools wie Xray importieren, verknüpfen oder automatisch als neue Xray-Tests anlegen.
+Dieses Projekt ermöglicht es, automatisierte `@Test`-Methoden direkt im Code über spezielle Annotationen mit Metadaten wie Jira-Anforderungen, Beschreibungen oder Beweisdateien (z. B. Screenshots) anzureichern. Diese Zusatzinformationen werden während der Testausführung erfasst und entweder als angepasster TestNG-XML-Bericht oder als Xray-JSON-Bericht (Beta) ausgegeben. Dadurch lassen sich Testergebnisse nahtlos in Testmanagement-Tools wie [Xray](https://www.getxray.app/test-management/) importieren, verknüpfen oder automatisch als neue Xray-Tests anlegen.
 
 ## Quellen:
 
@@ -92,6 +90,7 @@ Dieses Projekt ermöglicht es, automatisierte @Test-Methoden direkt im Code übe
 * Hamcrest: [https://hamcrest.org/JavaHamcrest/](https://hamcrest.org/JavaHamcrest/)
 * Mockito: [https://site.mockito.org/](https://site.mockito.org/)
 * MockServer: [https://www.mock-server.com/mock_server/getting_started.html](https://www.mock-server.com/mock_server/getting_started.html)
+* Netty project: [https://netty.io/index.html](https://netty.io/index.html)
 * Pitest Mutation Testing: [https://pitest.org/](https://pitest.org/)
 * TestNG: [https://testng.org/](https://testng.org/)
 * HowToDoInJava - TestNG: [https://howtodoinjava.com/testng/](https://howtodoinjava.com/testng/)

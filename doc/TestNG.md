@@ -168,13 +168,14 @@ public void testAdd(int x, int y) {
 Die dazugehörige XML-Datei [testng.xml](../testng.xml) zu finden:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Suite">
-    <parameter name="a" value="1"/>
-    <parameter name="b" value="2"/>
     <test name="Testing with parameters">
+        <parameter name="a" value="1"/>
+        <parameter name="b" value="2"/>
+        <parameter name="radius" value="10"/>
         <classes>
-            <class name= "de.flingelli.training.ParametersTest"/>
+            <class name="de.flingelli.training.ParametersTest"/>
         </classes>
     </test>
 </suite>
