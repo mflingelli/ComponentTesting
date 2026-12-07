@@ -228,7 +228,7 @@
       </reporting>
     </profile>
     <profile>
-      <id>pitest</id>
+      <id>PiTest</id>
       <build>
         <plugins>
           <plugin>
