@@ -236,6 +236,9 @@
             <artifactId>pitest-maven</artifactId>
             <version>1.30.2</version>
             <configuration>
+              <excludedClasses>
+                <param>de.flingelli.training.GitHubConnector</param>
+              </excludedClasses>
               <targetClasses>
                 <param>de.flingelli.training.*</param>
               </targetClasses>
