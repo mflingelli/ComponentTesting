@@ -58,3 +58,5 @@ jobs:
         uses: starburstdata/action-testng-report@v1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and run tests (pitest)
+        run: mvn test --batch-mode -Dmaven.test.failure.ignore=true -PPiTest

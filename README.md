@@ -9,7 +9,7 @@
 3. [Hamcrest](#Hamcrest)
 4. [Mockito](#Mockito)
 5. [Mockserver-Netty](#Mockserver-Netty)
-6. [Xray-Test-Extension](#Xray Test Extension)
+6. [Xray-Test-Extension](#Xray-Test-Extension)
 7. [Quellen](#Quellen)
 
 Dieses Projekt zeigt, wie TestNG zu Komponententests und zur Bestimmung der Testabdeckung eingesetzt werden kann. 
@@ -54,9 +54,13 @@ gibt Warnungen aus, wenn potenzielle Risiken gefunden werden.
 
 In diesem Profil werden die in der Datei `testng.xml` definierten Testfälle ausgeführt.
 
+## PiTest
+
+Dieses Profil führt ein **Mutation Testing** (Mutationsabdeckung) über das `pitest-maven`-Plugin aus. Im Gegensatz zur klassischen Zeilenabdeckung (Line Coverage), welche nur die Ausführung des Codes prüft, schleust PiTest künstliche Fehler (Mutanten) in den Bytecode ein. Der erzeugte Report unter `target/pit-reports` validiert, ob die Testsuite semantisch in der Lage ist, diese Codeänderungen aktiv zu erkennen und fehlerhafte Logik abzufangen (Killed Mutations).
+
 ## Hamcrest
 
-Die Hamcrest-Bibliothek ist ein Framework für ausdrucksstarke und flexible Assertions in Unit-Tests mit Java. 
+Die Hamcrest-Bibliothek ist ein framework für ausdrucksstarke und flexible Assertions in Unit-Tests mit Java. 
 Sie wird häufig mit JUnit verwendet, um Tests klarer und lesbarer zu machen.
 
 ## Mockito
@@ -88,6 +92,7 @@ Dieses Projekt ermöglicht es, automatisierte @Test-Methoden direkt im Code übe
 * Hamcrest: [https://hamcrest.org/JavaHamcrest/](https://hamcrest.org/JavaHamcrest/)
 * Mockito: [https://site.mockito.org/](https://site.mockito.org/)
 * MockServer: [https://www.mock-server.com/mock_server/getting_started.html](https://www.mock-server.com/mock_server/getting_started.html)
+* Pitest Mutation Testing: [https://pitest.org/](https://pitest.org/)
 * TestNG: [https://testng.org/](https://testng.org/)
 * HowToDoInJava - TestNG: [https://howtodoinjava.com/testng/](https://howtodoinjava.com/testng/)
 * Java Code Coverage Library (JaCoCo): [https://github.com/jacoco/jacoco](https://github.com/jacoco/jacoco)

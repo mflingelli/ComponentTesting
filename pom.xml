@@ -69,7 +69,7 @@
           <plugin>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-maven</artifactId>
-            <version>2.12.0</version>
+            <version>2.18.0</version>
             <configuration>
               <reportVersion>2.30.0</reportVersion>
             </configuration>
@@ -283,13 +283,13 @@
     <dependency>
       <groupId>org.mockito</groupId>
       <artifactId>mockito-core</artifactId>
-      <version>5.24.0</version>
+      <version>5.25.0</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.mock-server</groupId>
       <artifactId>mockserver-netty</artifactId>
-      <version>9.3.0</version>
+      <version>9.4.1</version>
       <scope>test</scope>
     </dependency>
     <dependency>
