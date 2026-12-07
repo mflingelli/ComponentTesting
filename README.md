@@ -54,9 +54,9 @@ gibt Warnungen aus, wenn potenzielle Risiken gefunden werden.
 
 In diesem Profil werden die in der Datei `testng.xml` definierten Testfälle ausgeführt.
 
-### PiTest
+### Pitest
 
-Dieses Profil führt ein **Mutation Testing** (Mutationsabdeckung) über das `pitest-maven`-Plugin aus. Im Gegensatz zur klassischen Zeilenabdeckung (Line Coverage), welche nur die Ausführung des Codes prüft, schleust PiTest künstliche Fehler (Mutanten) in den Bytecode ein. Der erzeugte Report unter `target/pit-reports` validiert, ob die Testsuite semantisch in der Lage ist, diese Codeänderungen aktiv zu erkennen und fehlerhafte Logik abzufangen (Killed Mutations).
+Dieses Profil führt ein **Mutation Testing** (Mutationsabdeckung) über das `pitest-maven`-Plugin aus. Im Gegensatz zur klassischen Zeilenabdeckung (Line Coverage), welche nur die Ausführung des Codes prüft, schleust Pitest künstliche Fehler (Mutanten) in den Bytecode ein. Der erzeugte Report unter `target/pit-reports` validiert, ob die Testsuite semantisch in der Lage ist, diese Codeänderungen aktiv zu erkennen und fehlerhafte Logik abzufangen (Killed Mutations).
 
 ## Hamcrest
 
