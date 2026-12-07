@@ -14,7 +14,8 @@ public class AnnotationTest {
         simpleMathBeforeMethod = new SimpleMaths();
     }
 
-    @BeforeGroups(groups = {"Annotations"},
+    @BeforeGroups(
+            groups = {"Annotations"},
             description = "This method is called before the first call of method of this group.")
     public void initSimpleMathBeforeGroups() {
         simpleMathBeforeGroups = new SimpleMaths();

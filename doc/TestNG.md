@@ -1,112 +1,132 @@
 # TestNG
 
-* TestNG ist ein von [JUnit](https://junit.org/junit5/) inspiriertes Test-Framework.
-* Es bietet verschiedene Funktionen wie
-  * datengesteuertes Testen,
-  * Unterstützung von Parametrisierung,
-  * parallele Testfallausführung und
-  * Testfallgruppierung
+- TestNG ist ein von [JUnit](https://junit.org/junit5/) inspiriertes Test-Framework.
+- Es bietet verschiedene Funktionen wie
+  - datengesteuertes Testen,
+  - Unterstützung von Parametrisierung,
+  - parallele Testfallausführung und
+  - Testfallgruppierung
 
 ## Funktionen
 
-* Verschiedene Arten von Assertions (Überprüfungen)
-* Parallele Testdurchführung
-* Die Fähigkeit, Tests voneinander abhängig zu machen
-* Priorisierung von Tests
-* Gruppierung von Tests
-* Datengesteuertes Testen
-* Berichterstattung
-* Parametrisierung
+- Verschiedene Arten von Assertions (Überprüfungen)
+- Parallele Testdurchführung
+- Die Fähigkeit, Tests voneinander abhängig zu machen
+- Priorisierung von Tests
+- Gruppierung von Tests
+- Datengesteuertes Testen
+- Berichterstattung
+- Parametrisierung
 
 ## Vorteile
 
-* Durch die Möglichkeit, Tests parallel auszuführen, kann die Gesamtdauer der Testausführung verkürzt werden.
-* Es kann problemlos in CI (Continuous Integration)/CD (Continuous Delivery)-Tools integriert werden.
-* Tests können von anderen Tests abhängig gemacht werden.
-* Es besteht keine Notwendigkeit, die Daten zu kodieren. Dies kann mit verschiedenen Anmerkungen wie ```@DataProvider```
-oder ```@Parameter``` usw. geschehen.
-* Durch Gruppierung von Tests können verschiedene Testsuiten erstellt werden, z. B. Sanity, Smoke, Regression usw.
+- Durch die Möglichkeit, Tests parallel auszuführen, kann die Gesamtdauer der Testausführung verkürzt werden.
+- Es kann problemlos in CI (Continuous Integration)/CD (Continuous Delivery)-Tools integriert werden.
+- Tests können von anderen Tests abhängig gemacht werden.
+- Es besteht keine Notwendigkeit, die Daten zu kodieren. Dies kann mit verschiedenen Anmerkungen wie `@DataProvider`
+oder `@Parameter` usw. geschehen.
+- Durch Gruppierung von Tests können verschiedene Testsuiten erstellt werden, z. B. Sanity, Smoke, Regression usw.
 
 ## Annotationen
 
 Reihenfolge, in der die mit Anmerkungen annotierten Methoden ausgeführt werden:
 
-* ```@BeforeSuite```
-* ```@BeforeTest```
-* ```@BeforeClass```
-* ```@BeforeMethod```
-* ```@Test```
-* ```@AfterMethod```
-* ```@AfterClass```
-* ```@AfterTest```
-* ```@AfterSuite```
+- `@BeforeSuite`
+- `@BeforeTest`
+- `@BeforeClass`
+- `@BeforeMethod`
+- `@Test`
+- `@AfterMethod`
+- `@AfterClass`
+- `@AfterTest`
+- `@AfterSuite`
 
 
-### ```@AfterClass```
+### `@AfterClass`
 
 Wird ausgeführt, nachdem alle Testmethoden in der aktuellen Klasse ausgeführt wurden.
 
-### ```@AfterGroups```
+Ein Beispiel ist in der Klasse [de.flingelli.training.GitHubConnectorTest](../src/test/java/de/flingelli/training/GitHubConnectorTest.java) zu finden:
 
-* Die Liste der Gruppen, nach denen diese Konfigurationsmethode ausgeführt wird.
-* Diese Methode wird garantiert kurz nach dem Aufruf der letzten Testmethode ausgeführt, die zu einer dieser Gruppen gehört.
+```
+@AfterClass
+public void stopServer() {
+    mockServer.stop();
+}
+```
 
-### ```@AfterMethod```
+### `@AfterGroups`
+
+- Die Liste der Gruppen, nach denen diese Konfigurationsmethode ausgeführt wird.
+- Diese Methode wird garantiert kurz nach dem Aufruf der letzten Testmethode ausgeführt, die zu einer dieser Gruppen gehört.
+
+### `@AfterMethod`
 
 Wird nach jeder Testmethode ausgeführt.
 
-### ```@AfterTest```
+### `@AfterTest`
 
-Wird ausgeführt, nachdem alle Testmethoden ausgeführt wurden, die zu den Klassen innerhalb des ```<test>```-Tags gehören.
+Wird ausgeführt, nachdem alle Testmethoden ausgeführt wurden, die zu den Klassen innerhalb des `<test>`-Tags gehören.
 
-### ```@AfterSuite```
+### `@AfterSuite`
 
 Wird ausgeführt, nachdem alle Tests in dieser Suite ausgeführt wurden.
 
-### ```@BeforeClass```
+### `@BeforeClass`
 
 Wird ausgeführt, bevor die erste Testmethode in der aktuellen Klasse aufgerufen wird.
 
-Ein Beispiel ist in der Klasse [de.flingelli.training.AnnotationTest](../src/test/java/AnnotationTest.java) zu finden:
+Ein Beispiel ist in der Klasse [de.flingelli.training.GitHubConnectorTest](../src/test/java/de/flingelli/training/GitHubConnectorTest.java) zu finden:
+
 ```
-@BeforeMethod(description = "This method is called before every test call.")
-public void initSimpleMathBeforeMethod() {
-    simpleMathBeforeMethod = new SimpleMath();
+@BeforeClass
+public void startServer() throws IOException {
+    mockServer = ClientAndServer.startClientAndServer(50080);
 }
 ```
 
-### ```@BeforeGroups```
+### `@BeforeGroups`
 
-* Die Liste der Gruppen, vor denen diese Konfigurationsmethode ausgeführt wird. 
-* Diese Methode wird garantiert kurz vor dem Aufruf der ersten Testmethode ausgeführt, die zu einer dieser Gruppen gehört.
+- Die Liste der Gruppen, vor denen diese Konfigurationsmethode ausgeführt wird. 
+- Diese Methode wird garantiert kurz vor dem Aufruf der ersten Testmethode ausgeführt, die zu einer dieser Gruppen gehört.
 
-Ein Beispiel ist in der Klasse [de.flingelli.training.AnnotationTest](../src/test/java/AnnotationTest.java) zu finden:
+Ein Beispiel ist in der Klasse [de.flingelli.training.AnnotationTest](../src/test/java/de/flingelli/training/AnnotationTest.java) zu finden:
 ```
-@BeforeMethod(description = "This method is called before every test call.")
-public void initSimpleMathBeforeMethod() {
-    simpleMathBeforeMethod = new SimpleMath();
+@BeforeGroups(
+    groups = {"Annotations"},
+    description = "This method is called before the first call of method of this group.")
+public void initSimpleMathBeforeGroups() {
+    simpleMathBeforeGroups = new SimpleMaths();
 }
 ```
 
-### ```@BeforeMethod```
+### `@BeforeMethod`
 
 Wird vor jeder Testmethode ausgeführt.
 
-### ```@BeforeSuite```
+Ein Beispiel ist in der Klasse [de.flingelli.training.AnnotationTest](../src/test/java/de/flingelli/training/AnnotationTest.java) zu finden:
+```
+@BeforeMethod(description = "This method is called before every test call.")
+public void initSimpleMathBeforeMethod() {
+    simpleMathBeforeMethod = new SimpleMath();
+}
+```
+
+### `@BeforeSuite`
 
 Wird ausgeführt, bevor alle Tests in dieser Suite ausgeführt wurden.
 
-### ```@BeforeTest```
+### `@BeforeTest`
 
-Wird ausgeführt, bevor eine Testmethode ausgeführt wird, die zu den Klassen innerhalb des ```<test>```-Tags gehört.
+Wird ausgeführt, bevor eine Testmethode ausgeführt wird, die zu den Klassen innerhalb des `<test>`-Tags gehört.
 
-### ```@Test```
+### `@Test`
 
-* Markiert eine Klasse oder Methode als Testmethode.
-* Bei Verwendung auf Klassenebene werden alle öffentlichen Methoden einer Klasse als Testmethoden betrachtet, 
+- Markiert eine Klasse oder Methode als Testmethode.
+- Bei Verwendung auf Klassenebene werden alle öffentlichen Methoden einer Klasse als Testmethoden betrachtet, 
 auch wenn sie nicht mit Annotationen versehen sind.
 
-Ein Beispiel ist in der Klasse [de.flingelli.training.AnnotationTest](../src/test/java/AnnotationTest.java) zu finden:
+Ein Beispiel ist in der Klasse [de.flingelli.training.AnnotationTest](../src/test/java/de/flingelli/training/AnnotationTest.java) zu finden:
 ```
 @Test(groups = {"Arithmetic"}, expectedExceptions = ArithmeticException.class)
 public void testDivideZero() {
@@ -114,12 +134,12 @@ public void testDivideZero() {
 }
 ```
 
-### ```@DataProvider```
+### `@DataProvider`
 
-* Markiert eine Methode als datenbereitstellende Methode für Testmethoden.
-* Die Methode muss ein Array oder Doppelarray von Objekten als Daten zurückgeben: ```Object[]``` oder ```Object[][]```
+- Markiert eine Methode als datenbereitstellende Methode für Testmethoden.
+- Die Methode muss ein Array oder Doppelarray von Objekten als Daten zurückgeben: `Object[]` oder `Object[][]`
 
-Ein Beispiel ist in der Klasse [de.flingelli.training.GeometryTest](../src/test/java/GeometryTest.java) zu finden:
+Ein Beispiel ist in der Klasse [de.flingelli.training.GeometryTest](../src/test/java/de/flingelli/training/GeometryTest.java) zu finden:
 ```
 @DataProvider(name = "radius")
 public Object[] getRadius() {
@@ -132,11 +152,11 @@ public void getCircleAreaRadiusFromDataProvider(double radius, double expected) 
 }
 ```
 
-### ```@Parameters```
+### `@Parameters`
 
 Übergabe der Parameter aus einer XML-Datei an den Test.
 
-Ein Beispiel ist in der Klasse [de.flingelli.training.ParametersTest](../src/test/java/ParametersTest.java) zu finden:
+Ein Beispiel ist in der Klasse [de.flingelli.training.ParametersTest](../src/test/java/de/flingelli/training/ParametersTest.java) zu finden:
 ```
 @Parameters({"a", "b"})
 @Test
@@ -159,3 +179,33 @@ Die dazugehörige XML-Datei [testng.xml](../testng.xml) zu finden:
     </test>
 </suite>
 ```
+
+## Konfiguration über testng.xml
+
+Die Struktur der `testng.xml` wird maßgeblich durch die TestNG-DTD bestimmt. Ein Suite-Szenario besteht im Kern aus hierarchisch aufgebauten Suiten, Tests, Gruppen, Paketen und Klassen.
+
+### `<suite>`-Tag
+
+Das Hauptelement (Root-Element) der XML-Konfiguration. Es definiert eine logische Testsuite, die aus mehreren Tests und globalen Parametern bestehen kann.
+
+Wichtige Attribute:
+- `name` (Erforderlich): Der Name der Suite, wie er im Testbericht erscheint.
+- `junit` (Standard: `false`): Bestimmt, ob TestNG im JUnit-Kompatibilitätsmodus ausgeführt werden soll.
+- `parallel` (Standard: `none`): Erlaubt die parallele Ausführung von Tests über Threads. Mögliche Werte sind:
+  - `none`, 
+  - `methods`, 
+  - `tests`, 
+  - `classes` oder 
+  - `instances`.
+- `thread-count` (Standard: `5`): Definiert die Anzahl der Threads, wenn die parallele Ausführung aktiviert ist.
+- `configfailurepolicy` (Standard: `skip`): Definiert, ob nach dem Fehlschlagen einer Konfigurationsmethode (z. B. `@BeforeClass`) nachfolgende Schritte übersprungen (`skip`) oder fortgesetzt (`continue`) werden sollen.
+
+### `<test>`-Tag
+
+Ein Kind-Element von <suite>. Es definiert ein konkretes Test-Szenario und fasst die zu testenden Java-Klassen, Pakete sowie spezifische Parameter zusammen.
+
+Wichtige Attribute:
+- name (Erforderlich): Eindeutiger Name des Testabschnitts für die Berichterstattung.
+- enabled (Standard: true): Aktiviert oder deaktiviert diesen spezifischen Test-Tag.
+- preserve-order (Standard: "true"): Wenn aktiviert, werden die darin definierten Klassen strikt in der Reihenfolge ausgeführt, in der sie in der XML-Datei deklariert sind.
+- time-out: Setzt eine maximale Zeitspanne (in Millisekunden), nach der eine Methode oder der gesamte Test abgebrochen wird.
